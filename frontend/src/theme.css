@@ -1,0 +1,33 @@
+:root {
+  --brand: #0f5c63; --brand-dark: #0a3d42; --paper: #f3f6f6; --ink: #16282b; --signal: #f2b233;
+  --rs-font-family-base: 'Be Vietnam Pro', system-ui, sans-serif;
+  --rs-primary-500: var(--brand); --rs-primary-600: var(--brand-dark); --rs-primary-700: var(--brand-dark);
+  --rs-btn-primary-bg: var(--brand); --rs-btn-primary-hover-bg: var(--brand-dark); --rs-btn-primary-active-bg: var(--brand-dark);
+  --rs-text-link: var(--brand); --rs-state-success: #2e7d4f;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); }
+.shell { display: flex; min-height: 100vh; }
+.side { background: var(--brand-dark); color: #fff; width: 232px; flex-shrink: 0; }
+.side h1 { font-size: 20px; margin: 0; padding: 20px; }
+.side a { display: block; padding: 11px 20px; color: #d5e5e6; text-decoration: none; }
+.side a:hover, .side a:focus-visible { color: #fff; background: #ffffff12; }
+.side a.active { color: #fff; background: #ffffff1c; box-shadow: inset 3px 0 var(--signal); }
+.main { flex: 1; min-width: 0; padding: 20px 28px; }
+.topbar { display: flex; justify-content: flex-end; gap: 12px; align-items: center; margin-bottom: 8px; }
+.page-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.page-head h2 { margin: 0; font-size: 22px; }
+.sheet { background: #fff; border-radius: 8px; padding: 12px; margin-bottom: 20px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.field { margin-bottom: 14px; }
+.field label { display: block; margin-bottom: 4px; font-weight: 500; }
+.field .rs-input, .field .rs-picker, .field .rs-input-number { width: 100%; }
+.error { color: #c0362c; font-size: 13px; margin-top: 3px; }
+.login { min-height: 100vh; display: grid; place-items: center; background: var(--brand-dark); }
+.login .sheet { width: min(360px, 90vw); padding: 28px; }
+.pass { max-width: 340px; background: #fff; border-radius: 16px; overflow: hidden; text-align: center; }
+.pass header { background: var(--brand); color: #fff; padding: 18px; }
+.pass img { width: 78%; image-rendering: pixelated; margin: 12px 0; }
+.pass footer { border-top: 2px dashed #c9d6d7; padding: 16px; }
+.pass footer b { font-size: 30px; display: block; color: var(--brand); }
+.kpi { margin-bottom: 14px; }
+@media (max-width: 760px) { .shell { flex-direction: column; } .side { width: 100%; display: flex; flex-wrap: wrap; } .side h1 { width: 100%; padding: 12px 20px; } .main { padding: 12px; } }
