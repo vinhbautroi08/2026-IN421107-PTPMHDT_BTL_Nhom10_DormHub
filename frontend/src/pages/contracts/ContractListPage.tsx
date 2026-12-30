@@ -14,17 +14,20 @@ import TransferRoomModal from './TransferRoomModal';
 
 type Dialog = { kind: 'create' } | { kind: 'renew' | 'terminate' | 'transfer'; contract: Contract };
 
+const roomNote: Record<string, string> = { Full: ', đầy', Maintenance: ', bảo trì' };
+
 function CreateContractModal({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
   const students = useLoad(() => roomApi.students({ pageSize: 100 }), []);
-  const rooms = useLoad(() => roomApi.rooms({ pageSize: 100 }), []);
+  const rooms = useLoad(() => roomApi.rooms({ pageSize: 100, includeAll: true }), []);
   const fields: Field[] = [
     { name: 'studentId', label: 'Sinh viên', type: 'select', options: students.data?.items.map((s) => ({ value: s.id, label: `${s.studentCode} ${s.fullName}` })) },
-    { name: 'roomId', label: 'Phòng', type: 'select', options: rooms.data?.items.map((r) => ({ value: r.id, label: `${r.buildingName}, ${r.roomNumber} (${r.currentOccupancy}/${r.maxCapacity})` })) },
+    { name: 'roomId', label: 'Phòng', type: 'select', options: rooms.data?.items.map((r) => ({ value: r.id, label: `${r.buildingName}, ${r.roomNumber} (${r.currentOccupancy}/${r.maxCapacity}${roomNote[r.status] ?? ''})` })) },
     { name: 'startDate', label: 'Ngày bắt đầu', type: 'date' }, { name: 'endDate', label: 'Ngày kết thúc', type: 'date' },
     { name: 'depositAmount', label: 'Tiền cọc', type: 'number' },
   ];
   return <FormDialog title="Xếp phòng và lập hợp đồng" fields={fields} initial={{ depositAmount: 500000 }} schema={contractSchema} onSubmit={contractApi.create} onClose={onClose} onDone={onDone} />;
 }
+
 
 export default function ContractListPage() {
   const admin = useAuthStore((s) => s.user?.role === 'Admin');
