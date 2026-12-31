@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 namespace DormHub.Infrastructure;
+using DormHub.Application.Common;
 
 public static class DependencyInjection
 {
@@ -19,6 +20,12 @@ public static class DependencyInjection
         services.AddSingleton<ITokenService, JwtTokenService>();
         services.AddSingleton<IQrService, HmacQrGenerator>();
         services.AddSingleton<IReceiptPdfGenerator, ReceiptPdfGenerator>();
+
+        var penaltyRate = config.GetValue("Billing:LatePenaltyRate", 0.05m);
+        if (penaltyRate is < 0 or > 1)
+            throw new InvalidOperationException("Billing:LatePenaltyRate must be between 0 and 1.");
+        services.AddSingleton(new BillingOptions(penaltyRate));
+
         return services;
     }
 }
