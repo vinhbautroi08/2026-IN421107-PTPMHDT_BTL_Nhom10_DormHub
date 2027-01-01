@@ -34,6 +34,7 @@ export default function GuardScannerPage() {
     let stream: MediaStream | undefined;
     let timer = 0;
     let stopped = false;
+    let handled = false; // detections can overlap: submit one code only once
     void run(async () => {
       const media = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
       if (stopped) return media.getTracks().forEach((t) => t.stop());
@@ -43,7 +44,10 @@ export default function GuardScannerPage() {
       const detector = new (window as any).BarcodeDetector({ formats: ['qr_code'] });
       timer = window.setInterval(async () => {
         const [code] = await detector.detect(video.current).catch(() => []);
-        if (code) { setCamera(false); void submit(code.rawValue); }
+        if (!code || handled || stopped) return;
+        handled = true;
+        setCamera(false);
+        void submit(code.rawValue);
       }, 400);
     });
     return () => { stopped = true; clearInterval(timer); stream?.getTracks().forEach((t) => t.stop()); };
